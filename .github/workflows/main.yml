@@ -109,7 +109,7 @@ jobs:
           git -C libultraship remote add nx https://github.com/Net64DD/libultraship.git
           git -C libultraship fetch nx
           git -C libultraship checkout nx/main-nx
-          find src -type f -exec sed -i -e 's/GetRawInstance()/GetInstance()/g' -e 's/Fast::WindowBackend/Fast::GfxWindowBackend/g' -e 's|#include "libultraship/|#include "ship/|g' {} +
+          find src -type f -exec sed -i -e 's/GetRawInstance()/GetInstance()/g' -e 's/Fast::WindowBackend/Fast::GfxWindowBackend/g' -e 's|#include "libultraship/|#include "ship/|g' -e 's|#include "ship/libultra/|#include "libultra/|g' {} +
           wget https://github.com/Kitware/CMake/releases/download/v3.28.3/cmake-3.28.3-linux-x86_64.sh -O /tmp/cmake.sh
           sudo sh /tmp/cmake.sh --prefix=/usr/local/ --exclude-subdir
           wget https://github.com/leethomason/tinyxml2/archive/refs/tags/10.0.0.tar.gz
